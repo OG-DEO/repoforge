@@ -1,6 +1,6 @@
 import click
 
-from repo_forge.auditor import audit_repository, check_secrets, check_health
+import repo_forge.auditor as auditor
 
 @click.group()
 def cli():
@@ -9,7 +9,7 @@ def cli():
 @cli.command()
 @click.argument('path', default='.')
 def audit(path):
-    issues = audit_repository(path)
+    issues = auditor.audit_repository(path)
     for issue in issues:
         print(f"- {issue}")
     raise SystemExit(1 if issues else 0)
@@ -17,7 +17,7 @@ def audit(path):
 @cli.command()
 @click.argument('path', default='.')
 def secrets(path):
-    issues = check_secrets(path)
+    issues = auditor.check_secrets(path)
     for issue in issues:
         print(f"- {issue}")
     raise SystemExit(1 if issues else 0)
@@ -25,7 +25,7 @@ def secrets(path):
 @cli.command()
 @click.argument('path', default='.')
 def health(path):
-    issues = check_health(path)
+    issues = auditor.check_health(path)
     for issue in issues:
         print(f"- {issue}")
     raise SystemExit(1 if issues else 0)

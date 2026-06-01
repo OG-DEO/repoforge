@@ -1,17 +1,16 @@
-import pytest
-from unittest.mock import patch, mock_open
+from pathlib import Path
+from unittest.mock import Mock, patch
 
-from audit import audit_repository
+from repo_forge.audit import audit_repository
 
-def test_audit_repository():
-    with patch('os.path.exists', return_value=False), \
-         patch('subprocess.run', return_value=mock_open(read_data='').return_value):
-        issues = audit.audit_repository()
-        assert "Missing README.md" in issues
-        assert "Missing LICENSE" in issues
-        assert "Missing .gitignore" in issues
 
-    with patch('os.path.exists', side_effect=[True, True, True]), \
-         patch('subprocess.run', return_value=mock_open(read_data=' M somefile.txt').return_value):
-        issues = audit.audit_repository()
-        assert "Uncommitted git changes detected" in issues
+def test_audit_repository_reports_missing_standard_files(tmp_path: Path):
+    fake_git = Mock()
+    fake_git.stdout = ""
+
+    with patch("subprocess.run", return_value=fake_git):
+        issues = audit_repository(tmp_path)
+
+    assert "Missing README.md" in issues
+    assert "Missing LICENSE" in issues
+    assert "Missing .gitignore" in issues

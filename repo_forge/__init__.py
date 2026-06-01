@@ -1,9 +1,3 @@
-from audit import audit_repository
-from utils import get_factorial
+from repo_forge.audit import audit_repository
 
-def main():
-    print("RepoForge: Auditing repository for GitHub readiness.")
-    audit_repository()
-
-if __name__ == "__main__":
-    main()
+__all__ = ["audit_repository"]

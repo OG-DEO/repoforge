@@ -1,7 +1,7 @@
 import pytest
 from unittest.mock import patch, mock_open
 
-from repo_forge import audit
+from audit import audit_repository
 
 def test_audit_repository():
     with patch('os.path.exists', return_value=False), \

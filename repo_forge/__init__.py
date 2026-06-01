@@ -1,4 +1,5 @@
-from .audit import audit_repository
+from audit import audit_repository
+from utils import get_factorial
 
 def main():
     print("RepoForge: Auditing repository for GitHub readiness.")

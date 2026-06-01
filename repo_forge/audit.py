@@ -1,4 +1,5 @@
 import os
+import fnmatch
 import subprocess
 
 def audit_repository():

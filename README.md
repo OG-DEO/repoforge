@@ -14,7 +14,9 @@ RepoForge is a minimal Python CLI tool to audit a repository for GitHub readines
    pip install -r requirements.txt
    ```
 
-2. Run the audit:
+2. Run the audit commands:
    ```bash
-   python -m repo_forge
+   repoforge audit .
+   repoforge secrets .
+   repoforge health .
    ```

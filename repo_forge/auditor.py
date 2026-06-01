@@ -1,6 +1,4 @@
 import fnmatch
-import os
-import subprocess
 from pathlib import Path
 
 def audit_repository(path="."):
@@ -23,16 +21,6 @@ def audit_repository(path="."):
     for folder in [".venv", "build", "dist"]:
         if (repo_path / folder).is_dir():
             issues.append(f"Runtime folder found: {folder}")
-
-    result = subprocess.run(
-        ["git", "status", "--porcelain"],
-        cwd=repo_path,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if result.stdout.strip():
-        issues.append("Uncommitted git changes detected")
 
     return issues
 

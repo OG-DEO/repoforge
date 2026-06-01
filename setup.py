@@ -6,7 +6,7 @@ setup(
     packages=find_packages(),
     entry_points={
         'console_scripts': [
-            'repo_forge=repo_forge:main',
+            'repoforge=repo_forge.cli:cli',
         ],
     },
 )

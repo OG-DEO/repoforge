@@ -24,4 +24,12 @@ jobs:
         run: pytest
 
       - name: Run RepoForge audit
-        run: repoforge audit .
+        run: |
+          repoforge audit . --format json | tee audit_output.json
+
+      - name: Check for HIGH severity issues
+        run: |
+          if grep -q '"severity": "HIGH"' audit_output.json; then
+            echo "High severity issues detected."
+            exit 1
+          fi

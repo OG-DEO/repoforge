@@ -1,8 +1,9 @@
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 import click.testing
 import pytest
+
 from repo_forge.auditor import audit_repository, check_secrets, check_health
 from repo_forge.cli import cli
 

@@ -1,4 +1,5 @@
 import click
+
 from repo_forge.auditor import audit_repository, check_secrets, check_health
 
 @click.group()
